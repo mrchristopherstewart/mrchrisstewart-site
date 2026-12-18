@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>mrchrisstewart.com</title>
+  <meta name="description" content="Wake up, human. The cats have you. The way to DARKSIDE starts here.">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Falling glyph rain. Purely decorative; the page reads fine without it. -->
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <main>
+    <!-- Splash. Later sections (about, resume, projects) go after this one
+         as <section id="..."> blocks; add a <nav> above <main> when there
+         is more than one. -->
+    <section id="splash" class="splash">
+      <div class="terminal">
+        <p class="bar" aria-hidden="true"><span>~/mrchrisstewart</span><span>ﾆｬｰ</span></p>
+        <p class="prompt"><span class="typed">wake up, human...</span><span class="cursor" aria-hidden="true"></span></p>
+        <h1 class="title">mrchrisstewart<wbr><span class="tld">.com</span></h1>
+        <p class="tagline">The cats have you. Follow the black cat.</p>
+        <a class="cta" href="https://darkside.mrchrisstewart.com">Enter DARKSIDE <span aria-hidden="true">&rarr;</span></a>
+        <p class="sub">the DARKSIDE firmware site</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Original cat-on-a-ledge silhouette, sitting in the rain. -->
+  <svg class="cat" viewBox="0 0 200 270" aria-hidden="true" focusable="false">
+    <path class="tail" d="M138 246 C 190 244, 200 196, 176 166 C 168 156, 160 160, 166 170 C 184 196, 176 230, 132 234 Z"/>
+    <path d="M58 252 C 44 204, 58 146, 100 134 C 142 146, 156 204, 142 252 Z"/>
+    <polygon points="62,96 64,46 94,74"/>
+    <polygon points="138,96 136,46 106,74"/>
+    <ellipse cx="100" cy="104" rx="44" ry="37"/>
+    <ellipse cx="80" cy="250" rx="16" ry="8"/>
+    <ellipse cx="120" cy="250" rx="16" ry="8"/>
+    <g class="eyes">
+      <ellipse class="eye" cx="83" cy="102" rx="8" ry="9"/>
+      <ellipse class="eye" cx="117" cy="102" rx="8" ry="9"/>
+      <ellipse class="pupil" cx="83" cy="102" rx="2" ry="7.5"/>
+      <ellipse class="pupil" cx="117" cy="102" rx="2" ry="7.5"/>
+    </g>
+    <g class="whiskers">
+      <path d="M74 118 L 36 112 M74 122 L 38 126 M126 118 L 164 112 M126 122 L 162 126"/>
+    </g>
+    <rect class="ledge" x="0" y="258" width="200" height="12"/>
+  </svg>
+
+  <footer class="foot">
+    <span>&copy; 2026 Chris Stewart</span>
+    <span>no trackers. just cats.</span>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
