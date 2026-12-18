@@ -31,26 +31,32 @@
     </section>
   </main>
 
-  <!-- Original cat-on-a-ledge silhouette, sitting in the rain. -->
-  <svg class="cat" viewBox="0 0 200 270" aria-hidden="true" focusable="false">
-    <path class="tail" d="M138 246 C 190 244, 200 196, 176 166 C 168 156, 160 160, 166 170 C 184 196, 176 230, 132 234 Z"/>
-    <path d="M58 252 C 44 204, 58 146, 100 134 C 142 146, 156 204, 142 252 Z"/>
-    <polygon points="62,96 64,46 94,74"/>
-    <polygon points="138,96 136,46 106,74"/>
-    <ellipse cx="100" cy="104" rx="44" ry="37"/>
-    <ellipse cx="80" cy="250" rx="16" ry="8"/>
-    <ellipse cx="120" cy="250" rx="16" ry="8"/>
-    <g class="eyes">
-      <ellipse class="eye" cx="83" cy="102" rx="8" ry="9"/>
-      <ellipse class="eye" cx="117" cy="102" rx="8" ry="9"/>
-      <ellipse class="pupil" cx="83" cy="102" rx="2" ry="7.5"/>
-      <ellipse class="pupil" cx="117" cy="102" rx="2" ry="7.5"/>
-    </g>
-    <g class="whiskers">
-      <path d="M74 118 L 36 112 M74 122 L 38 126 M126 118 L 164 112 M126 122 L 162 126"/>
-    </g>
-    <rect class="ledge" x="0" y="258" width="200" height="12"/>
-  </svg>
+  <!-- Original cat-on-a-ledge silhouette, sitting in the rain.
+       Click it: each click plays the next trick (see script.js). -->
+  <p class="bubble" role="status" aria-live="polite"></p>
+  <button class="cat" type="button" aria-label="Follow the black cat">
+    <svg viewBox="0 0 200 270" aria-hidden="true" focusable="false">
+      <g class="body">
+        <path class="tail" d="M138 246 C 190 244, 200 196, 176 166 C 168 156, 160 160, 166 170 C 184 196, 176 230, 132 234 Z"/>
+        <path d="M58 252 C 44 204, 58 146, 100 134 C 142 146, 156 204, 142 252 Z"/>
+        <polygon points="62,96 64,46 94,74"/>
+        <polygon points="138,96 136,46 106,74"/>
+        <ellipse cx="100" cy="104" rx="44" ry="37"/>
+        <ellipse cx="80" cy="250" rx="16" ry="8"/>
+        <ellipse cx="120" cy="250" rx="16" ry="8"/>
+        <g class="eyes">
+          <ellipse class="eye" cx="83" cy="102" rx="8" ry="9"/>
+          <ellipse class="eye" cx="117" cy="102" rx="8" ry="9"/>
+          <ellipse class="pupil" cx="83" cy="102" rx="2" ry="7.5"/>
+          <ellipse class="pupil" cx="117" cy="102" rx="2" ry="7.5"/>
+        </g>
+        <g class="whiskers">
+          <path d="M74 118 L 36 112 M74 122 L 38 126 M126 118 L 164 112 M126 122 L 162 126"/>
+        </g>
+      </g>
+      <rect class="ledge" x="0" y="258" width="200" height="12"/>
+    </svg>
+  </button>
 
   <footer class="foot">
     <span>&copy; 2026 Chris Stewart</span>

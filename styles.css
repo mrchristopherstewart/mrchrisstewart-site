@@ -152,18 +152,70 @@ main { position: relative; z-index: 2; }
   font-size: 0.85rem;
 }
 
-/* Cat in the rain */
+/* Cat in the rain. It is a button: each click plays a trick. */
 .cat {
+  --cat-w: clamp(90px, 15vw, 190px);
   position: fixed;
   right: clamp(8px, 4vw, 56px);
   bottom: 0;
-  z-index: 2;
-  width: clamp(90px, 15vw, 190px);
+  z-index: 3;
+  width: var(--cat-w);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cat svg {
+  display: block;
+  width: 100%;
   height: auto;
-  pointer-events: none;
+  overflow: visible;
   fill: #000;
   filter: drop-shadow(0 0 1.5px var(--green)) drop-shadow(0 0 10px rgba(0, 255, 102, 0.35));
+  transition: filter 0.2s;
 }
+
+.cat:hover svg,
+.cat:focus-visible svg {
+  filter: drop-shadow(0 0 2px var(--green)) drop-shadow(0 0 18px rgba(0, 255, 102, 0.65));
+}
+
+.cat:focus-visible { outline: 2px dashed var(--green); outline-offset: 4px; border-radius: 6px; }
+
+.cat .body { transform-box: fill-box; transform-origin: 50% 100%; }
+.cat .pupil { transition: transform 0.2s; }
+.cat.look .pupil { transform: translateX(-4px); }
+.cat.swat .body { animation: swat 0.35s ease-out; }
+.cat.walking .body { animation: walk 2s ease-in forwards; }
+
+.bubble {
+  position: fixed;
+  right: clamp(8px, 4vw, 56px);
+  bottom: calc(clamp(90px, 15vw, 190px) * 1.2 + 8px);
+  z-index: 3;
+  max-width: min(17rem, 70vw);
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  color: var(--ink);
+  font-size: 0.85rem;
+  background: var(--panel);
+  border: 1px solid rgba(0, 255, 102, 0.5);
+  border-radius: 6px;
+  box-shadow: 0 0 14px rgba(0, 255, 102, 0.3);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+.bubble.show { opacity: 1; transform: none; }
+
+.title.knocked { animation: fall 1.1s cubic-bezier(0.5, 0, 0.9, 0.5) forwards; }
+.title.back { animation: drop-in 0.6s ease-out; }
+.cta.beckon { animation: beckon 0.9s ease-in-out 3; }
 
 .cat .eye { fill: #5dff9a; }
 .cat .pupil { fill: #000; }
@@ -205,7 +257,29 @@ main { position: relative; z-index: 2; }
   94% { opacity: 0.85; transform: none; }
 }
 
+@keyframes swat { 40% { transform: rotate(-9deg); } }
+@keyframes walk {
+  0%   { transform: none; }
+  15%  { transform: translate(40px, -8px); }
+  30%  { transform: translate(95px, 0); }
+  45%  { transform: translate(160px, -8px); }
+  60%  { transform: translate(230px, 0); }
+  75%  { transform: translate(310px, -8px); }
+  90%  { transform: translate(400px, 0); }
+  100% { transform: translate(480px, 0); }
+}
+@keyframes fall {
+  20%  { transform: rotate(-6deg) translateY(-6px); }
+  100% { transform: translateY(110vh) rotate(38deg); opacity: 0.6; }
+}
+@keyframes drop-in { from { opacity: 0; transform: translateY(-30px); } }
+@keyframes beckon {
+  50% { transform: scale(1.07); box-shadow: 0 0 36px rgba(0, 255, 102, 0.9); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .typed { width: auto; }
+  .title.knocked { opacity: 0.1; }
+  .cta.beckon { box-shadow: 0 0 36px rgba(0, 255, 102, 0.9); }
 }
